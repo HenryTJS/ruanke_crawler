@@ -413,6 +413,102 @@
     .ranking-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .screen-header h1 { font-size: 17px; letter-spacing: 1.5px; white-space: normal; }
   }
+
+  /* ---------- 浅色主题 ---------- */
+  :root {
+    --panel: #fff;
+    --panel-hi: #fff;
+    --stroke: #e6ebf2;
+    --text: #1f2937;
+    --text-2: #526174;
+    --text-3: #7b8798;
+    --cyan: #1687d9;
+    --blue: #3978d4;
+    --violet: #8062d9;
+    --mint: #159b80;
+    --amber: #d98a22;
+    --rose: #d65b91;
+  }
+  body {
+    background: #f3f6fb;
+    background-image:
+      radial-gradient(900px 500px at 50% -12%, rgba(59,130,246,.08), transparent 68%),
+      linear-gradient(180deg, #f8faff 0%, #f3f6fb 55%, #f6f8fc 100%);
+  }
+  ::-webkit-scrollbar-thumb { background: rgba(100,116,139,.28); }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(71,85,105,.42); }
+  .screen-header { background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,0)); }
+  .screen-header::after {
+    background: linear-gradient(90deg, transparent, rgba(22,135,217,.48), rgba(57,120,212,.28), transparent);
+    box-shadow: none;
+  }
+  .screen-header h1 {
+    background: linear-gradient(180deg, #1d3557 8%, #3278c8 92%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; text-shadow: none;
+  }
+  .screen-header .sub { color: #78869a; }
+  .kpi { background: #fff; border-color: #e5eaf1; box-shadow: 0 3px 12px rgba(31,52,80,.04); }
+  .kpi .num { color: #256bb2; text-shadow: none; }
+  .kpi .label { color: #748197; }
+  .panel, .rank-stat {
+    background: #fff;
+    border-color: #e5eaf1;
+    box-shadow: 0 4px 16px rgba(31,52,80,.045);
+  }
+  .panel::before { display: none; }
+  .panel h3, .filter-head h2, .list-header h3 { color: #253449; }
+  .panel h3::before, .list-header h3::before { box-shadow: none; }
+  .filter-item input[type="text"], .ms-trigger {
+    color: #29384b;
+    background: #fff;
+    border-color: #dce3ed;
+  }
+  .filter-item input[type="text"]::placeholder, .ms-search::placeholder { color: #98a2b3; }
+  .filter-item input[type="text"]:focus, .ms-dropdown.ms-open .ms-trigger {
+    border-color: rgba(22,135,217,.55);
+    box-shadow: 0 0 0 3px rgba(22,135,217,.1);
+  }
+  .btn-reset { color: #526174; background: #f6f8fb; border-color: #dce3ed; }
+  .btn-reset:hover { color: #245f9d; background: #edf5fd; border-color: #9dc8ed; }
+  .ms-trigger-label { color: #526174; }
+  .ms-caret, .ms-arrow { color: #8793a4; }
+  .ms-panel {
+    background: #fff;
+    border-color: #dce3ed;
+    box-shadow: 0 16px 38px rgba(31,52,80,.16);
+  }
+  .ms-search { color: #29384b; background: #f8fafc; }
+  .ms-opt { color: #526174; }
+  .ms-opt:hover { background: #edf5fd; color: #245f9d; }
+  .ms-opt.ms-checked, .ms-all-row { color: #1675bd; }
+  .ms-all-row.ms-checked { background: #edf6fd; }
+  .ms-indent { color: #a0a9b7; }
+  thead th { color: #68768a; background: rgba(255,255,255,.96); border-bottom-color: #e5eaf1; }
+  tbody td { color: #526174; border-bottom-color: #edf0f5; }
+  tbody td:first-child { color: #26364a; }
+  tbody tr:hover { background: #f1f7fd; }
+  tbody tr:hover td:first-child { color: #176eaf; }
+  .tag { color: #176eaf; background: #eaf4fc; }
+  .tag-985 { color: #9b5b0d; background: #fff3df; }
+  .tag-211 { color: #16745f; background: #e7f6f1; }
+  .tag-syl { color: #6245a8; background: #f0ebfb; }
+  .badge { color: #526174; background: #eef2f7; }
+  .modal-overlay { background: rgba(31,41,55,.38); }
+  .modal {
+    background: #fff;
+    border-color: #e1e7ef;
+    box-shadow: 0 28px 70px rgba(31,41,55,.22);
+  }
+  .modal-close { background: #f3f6fa; border-color: #e1e7ef; }
+  .modal-close:hover { color: #176eaf; background: #edf5fd; border-color: #b6d6ef; }
+  .modal h2 { color: #1f2e42; }
+  .modal .section h4, .rank-item strong { color: #30425a; }
+  .modal .section h4::before { box-shadow: none; }
+  .rank-item { color: #526174; background: #f5f8fc; border-left-color: rgba(22,135,217,.55); }
+  .rank-badge { color: #9b5b0d; background: #fff3df; }
+  .rank-stat-value { color: #256bb2; text-shadow: none; }
+  .rank-stat::after { background: linear-gradient(180deg, var(--cyan), rgba(57,120,212,0)); }
 </style>
 </head>
 <body>
@@ -1440,7 +1536,7 @@ function renderMap(data) {
       calculable: false,
       text: ['多', '少'],
       textStyle: { color: DK_TEXT, fontSize: 11, fontFamily: DK_FONT },
-      inRange: { color: ['#123055', '#1c4b86', '#2b6fc0', '#4c9be6', '#8fd6ff'] }
+      inRange: { color: ['#edf4fb', '#c9def1', '#91bde1', '#5797ce', '#2872b5'] }
     },
     series: [{
       type: 'map',
@@ -1450,15 +1546,15 @@ function renderMap(data) {
       center: [104, 36],
       label: { show: false },
       itemStyle: {
-        areaColor: '#0f213d',
-        borderColor: 'rgba(120,180,255,.3)',
+        areaColor: '#edf2f8',
+        borderColor: '#c4d0df',
         borderWidth: 1,
-        shadowColor: 'rgba(52,211,255,.45)',
-        shadowBlur: 12
+        shadowColor: 'rgba(54,91,132,.12)',
+        shadowBlur: 4
       },
       emphasis: {
-        label: { show: true, color: '#04101f', fontSize: 11, fontWeight: 600 },
-        itemStyle: { areaColor: '#5ce1ff', borderColor: '#bff0ff', borderWidth: 1.4 }
+        label: { show: true, color: '#18324f', fontSize: 11, fontWeight: 600 },
+        itemStyle: { areaColor: '#b8dcf5', borderColor: '#5b9ed2', borderWidth: 1.4 }
       },
       select: { disabled: true },
       data: mapData
@@ -1490,21 +1586,21 @@ function renderMap(data) {
   });
 }
 
-// ============ 图表统一主题（深色大屏） ============
+// ============ 图表统一浅色主题 ============
 var DK_FONT = '"Inter","Microsoft YaHei","PingFang SC",Arial,sans-serif';
-var DK_TEXT = '#9db0d2';
-var DK_AXIS = '#6b81a8';
-var DK_SPLIT = 'rgba(96,142,214,.12)';
-var DK_PALETTE = ['#34d3ff', '#4b8cff', '#9a7bff', '#2fe3b4', '#ffb057', '#ff7ab8', '#6ee7ff', '#8ba4ff', '#c7a4ff'];
+var DK_TEXT = '#526174';
+var DK_AXIS = '#718096';
+var DK_SPLIT = 'rgba(100,116,139,.16)';
+var DK_PALETTE = ['#2583c5', '#5a8fd6', '#8b70cf', '#36a58e', '#d9993d', '#d36b9a', '#58a8bf', '#738fc4', '#a28bcf'];
 
 function dkTooltip() {
   return {
-    backgroundColor: 'rgba(6,12,26,.94)',
-    borderColor: 'rgba(96,142,214,.4)',
+    backgroundColor: 'rgba(255,255,255,.97)',
+    borderColor: '#dce3ed',
     borderWidth: 1,
     padding: [9, 13],
-    textStyle: { color: '#e9f0fb', fontSize: 12, fontFamily: DK_FONT },
-    extraCssText: 'border-radius:10px;box-shadow:0 16px 40px -14px rgba(0,0,0,.9);'
+    textStyle: { color: '#29384b', fontSize: 12, fontFamily: DK_FONT },
+    extraCssText: 'border-radius:10px;box-shadow:0 12px 30px -12px rgba(31,52,80,.24);'
   };
 }
 
@@ -1512,7 +1608,7 @@ function dkCatAxis(data, extra) {
   var axis = {
     type: 'category',
     data: data,
-    axisLine: { lineStyle: { color: 'rgba(96,142,214,.25)' } },
+    axisLine: { lineStyle: { color: '#d8e0ea' } },
     axisTick: { show: false },
     axisLabel: { color: DK_AXIS, fontSize: 11, fontFamily: DK_FONT }
   };
@@ -1542,11 +1638,11 @@ function dkGradient(from, to, horizontal) {
 }
 
 function dkLabel(color) {
-  return { show: true, color: color || '#7f93b8', fontSize: 11, fontFamily: DK_FONT };
+  return { show: true, color: color || '#65758b', fontSize: 11, fontFamily: DK_FONT };
 }
 
 function heatColor(ratio) {
-  var stops = [[27, 58, 107], [47, 111, 174], [73, 168, 209]];
+  var stops = [[218, 234, 247], [117, 172, 216], [47, 112, 174]];
   var t = Math.max(0, Math.min(1, ratio)) * (stops.length - 1);
   var i = Math.floor(t);
   var f = t - i;
@@ -1597,8 +1693,8 @@ function renderCategoryBar(data) {
       type: 'bar',
       data: sorted.map(function(d) { return d[1]; }),
       barMaxWidth: 13,
-      itemStyle: { color: dkGradient('#6a4bd8', '#34d3ff', true), borderRadius: [0, 6, 6, 0] },
-      label: Object.assign(dkLabel('#a9c6ff'), { position: 'right', fontWeight: 600 })
+      itemStyle: { color: dkGradient('#8062d9', '#2583c5', true), borderRadius: [0, 6, 6, 0] },
+      label: Object.assign(dkLabel('#526174'), { position: 'right', fontWeight: 600 })
     }]
   });
 }
@@ -1622,13 +1718,13 @@ function renderCityTreemap(data) {
       nodeClick: false,
       breadcrumb: { show: false },
       left: 0, right: 0, top: 0, bottom: 0,
-      itemStyle: { borderColor: 'rgba(6,12,26,.92)', borderWidth: 2, gapWidth: 2 },
+      itemStyle: { borderColor: '#fff', borderWidth: 2, gapWidth: 2 },
       label: {
-        show: true, color: '#eaf4ff', fontSize: 11, fontWeight: 600, fontFamily: DK_FONT,
+        show: true, color: '#18324f', fontSize: 11, fontWeight: 600, fontFamily: DK_FONT,
         formatter: function(p) { return p.name + '\n' + p.value; }
       },
       upperLabel: { show: false },
-      emphasis: { itemStyle: { borderColor: 'rgba(52,211,255,.9)' } },
+      emphasis: { itemStyle: { borderColor: '#fff', borderWidth: 3 } },
       data: sorted.map(function(d) {
         var maxV = sorted[0][1];
         var minV = sorted[sorted.length - 1][1];
@@ -1659,7 +1755,7 @@ function renderAdminPie(data) {
       radius: ['36%', '72%'],
       center: ['36%', '50%'],
       minAngle: 6,
-      itemStyle: { borderColor: 'rgba(6,12,26,.85)', borderWidth: 1.5 },
+      itemStyle: { borderColor: '#fff', borderWidth: 1.5 },
       label: { show: false },
       emphasis: { scale: true, scaleSize: 6 },
       data: list.map(function(d) { return { name: d[0], value: d[1] }; })
@@ -1686,7 +1782,7 @@ function renderMajorFunnel(data) {
       sort: 'descending',
       gap: 3,
       minSize: '26%',
-      label: { position: 'inside', color: '#04101f', fontSize: 11, fontWeight: 600, formatter: '{b}  {c}' },
+      label: { position: 'inside', color: '#fff', fontSize: 11, fontWeight: 600, formatter: '{b}  {c}' },
       itemStyle: { borderWidth: 0, opacity: .92 },
       emphasis: { label: { fontSize: 12 } },
       data: grades.map(function(g) { return { name: g, value: counts[g] }; })
@@ -1710,7 +1806,7 @@ function renderSubjectPolar(data) {
     angleAxis: {
       type: 'category',
       data: levels,
-      axisLine: { lineStyle: { color: 'rgba(96,142,214,.25)' } },
+      axisLine: { lineStyle: { color: '#d8e0ea' } },
       axisTick: { show: false },
       axisLabel: { color: DK_AXIS, fontSize: 10, fontFamily: DK_FONT, margin: 8 }
     },
@@ -1724,7 +1820,7 @@ function renderSubjectPolar(data) {
       type: 'bar',
       coordinateSystem: 'polar',
       barMaxWidth: 14,
-      itemStyle: { color: dkGradient('#2fe3b4', '#34d3ff', false), borderRadius: [0, 0, 3, 3] },
+      itemStyle: { color: dkGradient('#36a58e', '#2583c5', false), borderRadius: [0, 0, 3, 3] },
       data: levels.map(function(l) { return counts[l]; })
     }]
   });
@@ -1754,7 +1850,7 @@ function renderLevelStack(data) {
     matrix[g][d.provinceShort] = (matrix[g][d.provinceShort] || 0) + 1;
   });
   levelStackChart.setOption({
-    color: ['#34d3ff', '#4b8cff', '#9a7bff', '#2fe3b4', '#ffb057', '#6b81a8'],
+    color: ['#2583c5', '#5a8fd6', '#8b70cf', '#36a58e', '#d9993d', '#8795a8'],
     textStyle: { fontFamily: DK_FONT },
     tooltip: Object.assign({
       trigger: 'axis',
@@ -1826,8 +1922,8 @@ function renderRankBox(data) {
       type: 'boxplot',
       data: boxData,
       boxWidth: [8, 22],
-      itemStyle: { color: 'rgba(52,211,255,.16)', borderColor: '#34d3ff', borderWidth: 1.4 },
-      emphasis: { itemStyle: { borderColor: '#8fd6ff', borderWidth: 2, color: 'rgba(52,211,255,.3)' } }
+      itemStyle: { color: 'rgba(37,131,197,.14)', borderColor: '#2583c5', borderWidth: 1.4 },
+      emphasis: { itemStyle: { borderColor: '#176eaf', borderWidth: 2, color: 'rgba(37,131,197,.25)' } }
     }]
   });
 }

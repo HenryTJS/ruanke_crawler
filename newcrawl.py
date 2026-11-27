@@ -154,7 +154,7 @@ if __name__ == "__main__":
                 print(f"错误：年份 {year_input} 不在可用年份列表中: {ry[type_arg]}")
                 continue
             else:
-                url = "https://www.shanghairanking.cn/_nuxt/static/1791967957/rankings/" + rv[type_arg] + f"/{year_input}/payload.js"
+                url = "https://www.shanghairanking.cn/_nuxt/static/1795056170/rankings/" + rv[type_arg] + f"/{year_input}/payload.js"
                 headers = {
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36 Edg/150.0.0.0",
                     "Referer": "https://www.shanghairanking.cn/institution/huazhong-university-of-science-and-technology",

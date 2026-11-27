@@ -140,7 +140,7 @@ FILTER_TREE = read_filter_tree()
 read_overall_files("csv/bcur_*.csv", RANKINGS, "bcur")
 read_overall_files("csv/bcvcr_*.csv", RANKINGS, "bcvcr")
 read_detail_files("csv/bcmr_2026_*.csv", RANKINGS, "bcmr", "major", 2026)
-read_detail_files("csv/bcsr_2025_*.csv", RANKINGS, "bcsr", "subject", 2025)
+read_detail_files("csv/bcsr_2026_*.csv", RANKINGS, "bcsr", "subject", 2026)
 
 for ranking in RANKINGS.values():
     for item in ranking.get("bcsr", []):
